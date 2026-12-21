@@ -25,13 +25,13 @@ pipeline {
         script {
           docker.build('maven-build', '-f Dockerfile.maven .').inside {
             maven cmd: "package -P production"
-            if (env.BRANCH_NAME == 'master') {
+            if (env.BRANCH_NAME == 'main') {
               maven cmd: "org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom -DincludeLicenseText=true -DoutputFormat=json"
-              uploadBOM(projectName: 'product.ivyteam.io', projectVersion: 'master', bomFile: 'target/bom.json')
+              uploadBOM(projectName: 'product.ivyteam.io', projectVersion: 'main', bomFile: 'target/bom.json')
             }
           }
           def image = docker.build("product-listing-service:latest", ".")
-          if (env.BRANCH_NAME == 'master') {
+          if (env.BRANCH_NAME == 'main') {
             docker.withRegistry('https://docker-registry.ivyteam.io', 'docker-registry.ivyteam.io') {            
               image.push()
             }
