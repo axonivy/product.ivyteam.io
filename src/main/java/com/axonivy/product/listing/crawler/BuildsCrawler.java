@@ -28,7 +28,7 @@ public class BuildsCrawler {
       var aTags = doc.getElementsByTag("a");
       for (var aTag : aTags) {
         var title = aTag.attr("href");
-        if (title.equals("job/master/")
+        if (title.equals("job/main/")
             || (title.startsWith("job/release%252F") && count(title) == 2) && title.endsWith("/")) {
           var link = aTag.absUrl("href") + "lastSuccessfulBuild/";
           builds.add(new Build(link));

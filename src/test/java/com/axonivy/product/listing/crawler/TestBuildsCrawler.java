@@ -17,7 +17,7 @@ class TestBuildsCrawler {
       var builds = crawler.get();
       assertThat(builds)
           .containsOnly(
-              new Build("https://localhost/job/master/lastSuccessfulBuild/"),
+              new Build("https://localhost/job/main/lastSuccessfulBuild/"),
               new Build("https://localhost/job/release%252F10.0/lastSuccessfulBuild/"),
               new Build("https://localhost/job/release%252F11.2/lastSuccessfulBuild/"),
               new Build("https://localhost/job/release%252F11.3/lastSuccessfulBuild/"),
