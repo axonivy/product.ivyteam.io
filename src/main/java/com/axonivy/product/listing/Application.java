@@ -21,6 +21,7 @@ import com.vaadin.flow.theme.lumo.Lumo;
  */
 @SpringBootApplication
 @StyleSheet(Lumo.STYLESHEET)
+@StyleSheet("styles.css")
 @ColorScheme(Value.LIGHT)
 public class Application implements AppShellConfigurator {
 
